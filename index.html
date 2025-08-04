@@ -1,0 +1,258 @@
+import React, { useState } from 'react';
+import { Phone, Mail, CheckCircle } from 'lucide-react';
+
+const OptizentPricing = () => {
+  const [hoveredCard, setHoveredCard] = useState(null);
+
+  const services = [
+    {
+      id: 'seo',
+      title: '🔍 SEO Services',
+      subtitle: '(Monthly)',
+      plans: [
+        {
+          name: 'Basic',
+          price: 'Rs. 3,499',
+          description: 'Basic on-page optimization, technical fixes, GMB setup, monthly summary',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your SEO Services – Basic priced at Rs. 3,499.'
+        },
+        {
+          name: 'Standard',
+          price: 'Rs. 6,999',
+          description: 'Full site SEO, local SEO, backlinks, monthly reports',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your SEO Services – Standard priced at Rs. 6,999.'
+        },
+        {
+          name: 'Premium',
+          price: 'Rs. 11,999',
+          description: 'Advanced SEO + outreach + weekly updates + strategy consulting',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your SEO Services – Premium priced at Rs. 11,999.'
+        }
+      ]
+    },
+    {
+      id: 'ppc',
+      title: '🎯 Google Ads (PPC) Management',
+      subtitle: '(Monthly)',
+      plans: [
+        {
+          name: 'Basic',
+          price: 'Rs. 2,499 + Ad Spend',
+          description: 'Campaign setup, 1 ad group, monthly optimization',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Google Ads (PPC) Management – Basic priced at Rs. 2,499 + Ad Spend.'
+        },
+        {
+          name: 'Standard',
+          price: 'Rs. 4,999 + Ad Spend',
+          description: 'Multiple campaigns, weekly optimization, A/B testing',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Google Ads (PPC) Management – Standard priced at Rs. 4,999 + Ad Spend.'
+        },
+        {
+          name: 'Premium',
+          price: 'Rs. 7,999 + Ad Spend',
+          description: 'Full-funnel ads, landing page audit, conversion tracking',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Google Ads (PPC) Management – Premium priced at Rs. 7,999 + Ad Spend.'
+        }
+      ]
+    },
+    {
+      id: 'social',
+      title: '📱 Social Media Marketing',
+      subtitle: '(Monthly)',
+      plans: [
+        {
+          name: 'Basic',
+          price: 'Rs. 3,999',
+          description: '1 Platform, 4 posts/month, basic design & captions',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Social Media Marketing – Basic priced at Rs. 3,999.'
+        },
+        {
+          name: 'Standard',
+          price: 'Rs. 6,999',
+          description: '2 Platforms, 8 posts/month, reels + carousels',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Social Media Marketing – Standard priced at Rs. 6,999.'
+        },
+        {
+          name: 'Premium',
+          price: 'Rs. 10,999',
+          description: '3 Platforms, 12+ posts, full strategy, hashtags, posting & engagement',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Social Media Marketing – Premium priced at Rs. 10,999.'
+        }
+      ]
+    },
+    {
+      id: 'content',
+      title: '✍ Content Marketing – Blogs/Articles',
+      subtitle: '(Monthly)',
+      plans: [
+        {
+          name: 'Basic',
+          price: 'Rs. 1,500',
+          description: '2 SEO blog posts/month (500–700 words)',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Content Marketing – Basic priced at Rs. 1,500.'
+        },
+        {
+          name: 'Standard',
+          price: 'Rs. 3,000',
+          description: '4 blog posts/month + SEO guidance',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Content Marketing – Standard priced at Rs. 3,000.'
+        },
+        {
+          name: 'Premium',
+          price: 'Rs. 5,999',
+          description: '8 blog posts + keyword strategy + meta tags',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Content Marketing – Premium priced at Rs. 5,999.'
+        }
+      ]
+    },
+    {
+      id: 'website',
+      title: '🛠 Website Design / Landing Pages',
+      subtitle: '(One-Time)',
+      plans: [
+        {
+          name: 'Basic',
+          price: 'Rs. 2,999',
+          description: 'Single landing page design',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Website Design / Landing Pages – Basic priced at Rs. 2,999.'
+        },
+        {
+          name: 'Standard',
+          price: 'Rs. 9,999',
+          description: '4–5 Page Static Website (Responsive)',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Website Design / Landing Pages – Standard priced at Rs. 9,999.'
+        },
+        {
+          name: 'Premium',
+          price: 'Rs. 17,999',
+          description: 'Dynamic site with CMS + Contact Forms + WhatsApp integration',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Website Design / Landing Pages – Premium priced at Rs. 17,999.'
+        }
+      ]
+    },
+    {
+      id: 'email',
+      title: '📧 Email Marketing',
+      subtitle: '(Monthly)',
+      plans: [
+        {
+          name: 'Basic',
+          price: 'Rs. 1,999',
+          description: '2 campaigns/month, template design',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Email Marketing – Basic priced at Rs. 1,999.'
+        },
+        {
+          name: 'Standard',
+          price: 'Rs. 3,499',
+          description: '4 campaigns/month + list segmentation',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Email Marketing – Standard priced at Rs. 3,499.'
+        },
+        {
+          name: 'Premium',
+          price: 'Rs. 5,999',
+          description: '8+ campaigns, automation, drip flows',
+          whatsappText: 'Hi Team Optizent! I\'m interested in your Email Marketing – Premium priced at Rs. 5,999.'
+        }
+      ]
+    }
+  ];
+
+  const handleWhatsAppClick = (text) => {
+    const encodedText = encodeURIComponent(text);
+    window.open(`https://wa.me/917904083174?text=${encodedText}`, '_blank');
+  };
+
+  return (
+    <div className="min-h-screen bg-white font-sans">
+      {/* Header */}
+      <header className="bg-gradient-to-br from-blue-600 to-green-600 text-white py-16">
+        <div className="max-w-6xl mx-auto px-5 text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-3">OPTIZENT TECHNOLOGY</h1>
+          <p className="text-xl font-light opacity-90">Ordinary Ends, Where Original Begins</p>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="py-16">
+        <div className="max-w-6xl mx-auto px-5">
+          {services.map((service) => (
+            <section key={service.id} className="mb-20">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-semibold text-blue-600 mb-4 relative">
+                  {service.title} {service.subtitle}
+                </h2>
+                <div className="w-16 h-1 bg-green-500 mx-auto"></div>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {service.plans.map((plan, index) => (
+                  <div
+                    key={index}
+                    className={`bg-white rounded-2xl p-8 shadow-lg border-2 border-gray-100 transition-all duration-300 cursor-pointer ${
+                      hoveredCard === `${service.id}-${index}` 
+                        ? 'transform -translate-y-2 shadow-2xl' 
+                        : ''
+                    }`}
+                    onMouseEnter={() => setHoveredCard(`${service.id}-${index}`)}
+                    onMouseLeave={() => setHoveredCard(null)}
+                  >
+                    <h3 className="text-xl font-semibold text-blue-600 mb-4">{plan.name}</h3>
+                    <div className="text-2xl font-bold text-green-600 mb-5">{plan.price}</div>
+                    <p className="text-gray-600 mb-6 leading-relaxed">{plan.description}</p>
+                    <button
+                      onClick={() => handleWhatsAppClick(plan.whatsappText)}
+                      className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-orange-400 hover:to-orange-600 text-white font-semibold py-4 px-6 rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg"
+                    >
+                      Select Plan
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {/* Free Consultation */}
+          <div className="bg-gray-50 border-l-4 border-green-500 p-6 rounded-lg text-center my-12">
+            <div className="flex items-center justify-center gap-2 text-gray-700 text-lg">
+              <CheckCircle className="w-6 h-6 text-green-500" />
+              <span className="font-medium">🆓 Free 1-on-1 consultation available for first-time clients.</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-blue-600 text-white py-12">
+        <div className="max-w-6xl mx-auto px-5 text-center">
+          <h3 className="text-2xl font-semibold mb-6">📞 Contact Us</h3>
+          <div className="flex flex-col md:flex-row justify-center items-center gap-8">
+            <div className="flex items-center gap-3">
+              <Phone className="w-5 h-5" />
+              <span>WhatsApp: </span>
+              <a 
+                href="https://wa.me/917904083174" 
+                className="font-medium hover:opacity-80 transition-opacity"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                +91 79040 83174
+              </a>
+            </div>
+            <div className="flex items-center gap-3">
+              <Mail className="w-5 h-5" />
+              <span>Email: </span>
+              <a 
+                href="mailto:optizent.tech@gmail.com" 
+                className="font-medium hover:opacity-80 transition-opacity"
+              >
+                optizent.tech@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default OptizentPricing;
